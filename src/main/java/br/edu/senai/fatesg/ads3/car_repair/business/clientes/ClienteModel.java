@@ -22,8 +22,10 @@ public class ClienteModel extends BaseModel {
     private String nome;
     @Column(name = "cpf", length = 11)
     private String cpf;
-    @Column(name = "telefone", length = 10)
+    @Column(name = "telefone", length = 11)
     private String telefone;
+    @Column(name = "email", length = 120)
+    private String email;
     @Column(name = "endereco")
     private String endereco;
     @Column(name = "bairro", length = 70)

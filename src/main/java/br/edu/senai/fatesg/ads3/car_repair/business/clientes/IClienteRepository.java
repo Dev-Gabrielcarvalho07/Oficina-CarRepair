@@ -10,7 +10,6 @@ import br.edu.senai.fatesg.ads3.car_repair.core.repositories.IGenericRepository;
  *
  * @author Clayton
  */
-public interface IClienteRepository extends IGenericRepository {
-    
-    
+public interface IClienteRepository extends IGenericRepository<ClienteModel> {
+
 }
