@@ -1,5 +1,6 @@
 package br.edu.senai.fatesg.ads3.car_repair.core.exceptions;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -40,6 +41,13 @@ public class GlobalExceptionHandler {
                .body(ErrorResponse.error(ex));
    }
    
+
+   @ExceptionHandler(DataIntegrityViolationException.class)
+   public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+       return ResponseEntity
+               .status(400)
+               .body(ErrorResponse.error("Já existe um registro com estes dados."));
+   }
 
     // Captura erros inesperados (ex: NullPointerException)
     @ExceptionHandler(Exception.class)

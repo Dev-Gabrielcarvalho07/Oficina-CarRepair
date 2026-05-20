@@ -1,9 +1,15 @@
 package br.edu.senai.fatesg.ads3.car_repair.business.ordens;
 
 import br.edu.senai.fatesg.ads3.car_repair.business.clientes.ClienteModel;
+import br.edu.senai.fatesg.ads3.car_repair.business.itens_peca_aplicada.ItemPecaAplicadaDTO;
+import br.edu.senai.fatesg.ads3.car_repair.business.itens_peca_aplicada.ItemPecaAplicadaModel;
+import br.edu.senai.fatesg.ads3.car_repair.business.itens_servico_ordem.ItemServicoOrdemDTO;
+import br.edu.senai.fatesg.ads3.car_repair.business.itens_servico_ordem.ItemServicoOrdemModel;
 import br.edu.senai.fatesg.ads3.car_repair.business.mecanicos.MecanicoModel;
 import br.edu.senai.fatesg.ads3.car_repair.business.usuarios.UsuarioModel;
 import br.edu.senai.fatesg.ads3.car_repair.business.veiculos.VeiculoModel;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -26,6 +32,37 @@ public class OrdemDeServicoMapper implements IOrdemDeServicoMapper {
         dto.setStatus(entity.getStatus());
         dto.setDescricaoProblema(entity.getDescricaoProblema());
         dto.setObservacoes(entity.getObservacoes());
+
+        if (entity.getServicosExecutados() != null) {
+            List<ItemServicoOrdemDTO> servicosDto = new ArrayList<>();
+            for (ItemServicoOrdemModel s : entity.getServicosExecutados()) {
+                ItemServicoOrdemDTO sDto = new ItemServicoOrdemDTO();
+                sDto.setId(s.getId());
+                sDto.setActive(s.isAtivo());
+                sDto.setOrdemServicoId(entity.getId());
+                sDto.setDescricao(s.getDescricao());
+                sDto.setValor(s.getValor());
+                sDto.setTempoExecucaoHoras(s.getTempoExecucaoHoras());
+                servicosDto.add(sDto);
+            }
+            dto.setServicosExecutados(servicosDto);
+        }
+
+        if (entity.getPecasAplicadas() != null) {
+            List<ItemPecaAplicadaDTO> pecasDto = new ArrayList<>();
+            for (ItemPecaAplicadaModel p : entity.getPecasAplicadas()) {
+                ItemPecaAplicadaDTO pDto = new ItemPecaAplicadaDTO();
+                pDto.setId(p.getId());
+                pDto.setActive(p.isAtivo());
+                pDto.setOrdemServicoId(entity.getId());
+                pDto.setDescricao(p.getDescricao());
+                pDto.setQuantidade(p.getQuantidade());
+                pDto.setValorUnitario(p.getValorUnitario());
+                pecasDto.add(pDto);
+            }
+            dto.setPecasAplicadas(pecasDto);
+        }
+
         return dto;
     }
 
@@ -62,6 +99,33 @@ public class OrdemDeServicoMapper implements IOrdemDeServicoMapper {
         model.setStatus(dto.getStatus());
         model.setDescricaoProblema(dto.getDescricaoProblema());
         model.setObservacoes(dto.getObservacoes());
+
+        if (dto.getServicosExecutados() != null) {
+            List<ItemServicoOrdemModel> servicos = new ArrayList<>();
+            for (ItemServicoOrdemDTO sDto : dto.getServicosExecutados()) {
+                ItemServicoOrdemModel s = new ItemServicoOrdemModel();
+                s.setDescricao(sDto.getDescricao());
+                s.setValor(sDto.getValor());
+                s.setTempoExecucaoHoras(sDto.getTempoExecucaoHoras());
+                s.setOrdemServico(model);
+                servicos.add(s);
+            }
+            model.setServicosExecutados(servicos);
+        }
+
+        if (dto.getPecasAplicadas() != null) {
+            List<ItemPecaAplicadaModel> pecas = new ArrayList<>();
+            for (ItemPecaAplicadaDTO pDto : dto.getPecasAplicadas()) {
+                ItemPecaAplicadaModel p = new ItemPecaAplicadaModel();
+                p.setDescricao(pDto.getDescricao());
+                p.setQuantidade(pDto.getQuantidade());
+                p.setValorUnitario(pDto.getValorUnitario());
+                p.setOrdemServico(model);
+                pecas.add(p);
+            }
+            model.setPecasAplicadas(pecas);
+        }
+
         return model;
     }
 }

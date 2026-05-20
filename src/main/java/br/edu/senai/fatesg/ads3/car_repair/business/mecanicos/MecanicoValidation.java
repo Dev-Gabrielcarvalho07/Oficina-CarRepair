@@ -18,8 +18,20 @@ public class MecanicoValidation extends GenericValidation<MecanicoModel, IMecani
         if (entity.getEspecialidade() == null || entity.getEspecialidade().isBlank()) {
             throw new FieldValidationException("especialidade", "A especialidade é obrigatória.");
         }
-        if (entity.getTelefone() == null || entity.getTelefone().isBlank()) {
+        validarTelefone(entity.getTelefone());
+    }
+
+    private void validarTelefone(String telefoneRaw) {
+        if (telefoneRaw == null || telefoneRaw.isBlank()) {
             throw new FieldValidationException("telefone", "O telefone é obrigatório.");
+        }
+        String tel = telefoneRaw.replaceAll("\\D", "");
+        if (tel.length() < 10 || tel.length() > 11) {
+            throw new FieldValidationException("telefone", "Telefone inválido. Use formato (DDD) 99999-9999.");
+        }
+        int ddd = Integer.parseInt(tel.substring(0, 2));
+        if (ddd < 11 || ddd > 99) {
+            throw new FieldValidationException("telefone", "Telefone inválido. Use formato (DDD) 99999-9999.");
         }
     }
 }

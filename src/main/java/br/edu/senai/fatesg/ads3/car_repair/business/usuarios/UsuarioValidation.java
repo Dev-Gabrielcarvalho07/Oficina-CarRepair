@@ -25,4 +25,24 @@ public class UsuarioValidation extends GenericValidation<UsuarioModel, IUsuarioR
             throw new FieldValidationException("perfil", "O perfil é obrigatório.");
         }
     }
+
+    @Override
+    public void validateInsert(UsuarioModel entity) {
+        repository.findByLoginIgnoreCaseAndAtivoTrue(entity.getLogin()).ifPresent(u -> {
+            throw new FieldValidationException("login", "Já existe um usuário cadastrado com este login.");
+        });
+        repository.findByEmailIgnoreCaseAndAtivoTrue(entity.getEmail()).ifPresent(u -> {
+            throw new FieldValidationException("email", "Já existe um usuário cadastrado com este email.");
+        });
+    }
+
+    @Override
+    public void validateUpdate(UsuarioModel entity) {
+        repository.findByLoginIgnoreCaseAndAtivoTrueAndIdNot(entity.getLogin(), entity.getId()).ifPresent(u -> {
+            throw new FieldValidationException("login", "Já existe um usuário cadastrado com este login.");
+        });
+        repository.findByEmailIgnoreCaseAndAtivoTrueAndIdNot(entity.getEmail(), entity.getId()).ifPresent(u -> {
+            throw new FieldValidationException("email", "Já existe um usuário cadastrado com este email.");
+        });
+    }
 }
